@@ -52,9 +52,11 @@ def map_tensor(input_, func: Callable):
         return input_
 
 
-def batch_to_device(batch: dict, device: str = "cpu", non_blocking: bool = True):
+def batch_to_device(batch: dict, device: str = "cpu", non_blocking: bool | None = None):
     """Move batch (dict) to device"""
-
+    if non_blocking is None:
+        non_blocking = torch.device(device).type != "cpu"
+        
     def _func(tensor):
         return tensor.to(device=device, non_blocking=non_blocking).detach()
 
