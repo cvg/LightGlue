@@ -31,6 +31,7 @@ class ImagePreprocessor:
                 img,
                 self.conf.resize,
                 side=self.conf.side,
+                interpolation=self.conf.interpolation,
                 antialias=self.conf.antialias,
                 align_corners=self.conf.align_corners,
             )
